@@ -1,0 +1,25 @@
+# One time only: releases 1.0.2 from the files run 51411955981 built and tested on an Intel Mac and Windows.
+# No Apple chip test computer was available, and the owner approved releasing without that test.
+name: Release 1.0.2 once
+on:
+  push:
+    branches: [release-1.0.2-once]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { path: built, merge-multiple: true, run-id: 51411955981, github-token: "${{ github.token }}" }
+      - run: |
+          test "$(node -p 'require("./payload/latest.json").version')" = 1.0.2
+          test "$(node -p 'require("./payload/latest.json").sha256')" = "$(sha256sum payload/app.json.gz | cut -d' ' -f1)"
+          sha256sum built/*
+          if gh release view v1.0.2 >/dev/null 2>&1; then echo "v1.0.2 is already out"; exit 0; fi
+          gh release create v1.0.2 --target a8a5be5190c35bd2678a8b8a6b188c5b1e83df69 --title "JFK IDS v1.0.2" --notes "Mac: JFK-IDS-Mac.dmg. Windows: JFK-IDS-Windows.exe. If you already have JFK IDS, just open it and it updates. Tested on an Intel Mac and Windows. No Apple chip test computer was available for this version." built/JFK-IDS-Mac.dmg built/JFK-IDS-Windows.exe payload/latest.json payload/app.json.gz
