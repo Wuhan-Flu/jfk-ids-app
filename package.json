@@ -1,0 +1,58 @@
+{
+  "name": "jfk-ids",
+  "productName": "JFK IDS",
+  "description": "Information display for controlling JFK on VATSIM. Simulation only.",
+  "author": "JFK IDS",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "main": "main.js",
+  "shell": 1,
+  "updates": "https://github.com/Wuhan-Flu/jfk-ids-app/releases/latest/download",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "app.jfkids.desktop",
+    "files": [
+      "main.js",
+      "updates.js",
+      "payload/**"
+    ],
+    "directories": {
+      "output": "out",
+      "buildResources": "build"
+    },
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": "universal"
+        }
+      ],
+      "identity": "-",
+      "hardenedRuntime": false,
+      "artifactName": "JFK-IDS-Mac.${ext}"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": "x64"
+        }
+      ],
+      "artifactName": "JFK-IDS-Windows.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true
+    }
+  }
+}
