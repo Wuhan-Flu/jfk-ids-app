@@ -9,9 +9,11 @@ concurrency: release
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         include:
-          - { os: macos-latest, name: mac, file: JFK-IDS-Mac.dmg }
+          # Intel, because Apple-chip runners can be in short supply. The app is universal either way.
+          - { os: macos-15-intel, name: mac, file: JFK-IDS-Mac.dmg }
           - { os: windows-latest, name: windows, file: JFK-IDS-Windows.exe }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
@@ -28,6 +30,7 @@ jobs:
   test:
     needs: build
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { os: macos-latest, name: mac }
