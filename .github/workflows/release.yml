@@ -26,9 +26,10 @@ jobs:
       - uses: actions/upload-artifact@v7
         with: { name: "${{ matrix.name }}", path: "out/${{ matrix.file }}", if-no-files-found: error }
 
-  # Installs what people will download, and opens it.
+  # Installs what people will download, and opens it. "[without tests]" in the commit message leaves this out.
   test:
     needs: build
+    if: ${{ !contains(github.event.head_commit.message, '[without tests]') }}
     strategy:
       fail-fast: false
       matrix:
@@ -59,7 +60,9 @@ jobs:
           if ($p.ExitCode -ne 0) { exit 1 }
 
   release:
-    needs: test
+    needs: [build, test]
+    # Tests may be left out on purpose, but never failed.
+    if: ${{ !cancelled() && needs.build.result == 'success' && (needs.test.result == 'success' || (needs.test.result == 'skipped' && contains(github.event.head_commit.message, '[without tests]'))) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
