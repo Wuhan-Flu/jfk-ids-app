@@ -5,7 +5,7 @@
   "author": "JFK IDS",
   "private": true,
   "type": "module",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "main": "main.js",
   "shell": 1,
   "updates": "https://github.com/Wuhan-Flu/jfk-ids-app/releases/latest/download",
